@@ -1,0 +1,10 @@
+# trace generation (GPU, Kaggle T4)
+vllm==0.35.0
+transformers
+pandas
+# grading and analysis (CPU)
+math-verify[antlr4_13_2]
+numpy
+pandas
+scipy
+scikit-learn
