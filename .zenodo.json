@@ -1,0 +1,8 @@
+{
+  "title": "Calibrated early stopping for small reasoning models under easy-to-hard shift: code and traces",
+  "upload_type": "software",
+  "description": "Code, 2,862 reasoning traces with forced-answer probes, and all result tables for the study of Learn-then-Test early stopping of Qwen3-1.7B and DeepSeek-R1-Distill-Qwen-1.5B under easy-to-hard benchmark shift.",
+  "creators": [{"name": "Chaudhari, Bhushan S.", "affiliation": "PCET's Pimpri Chinchwad University, Pune, India", "orcid": "0000-0002-9414-3066"}],
+  "license": "MIT",
+  "keywords": ["test-time compute", "early stopping", "conformal risk control", "Learn-then-Test", "distribution shift", "reasoning language models"]
+}
