@@ -1,0 +1,16 @@
+# Kaggle notebookb976dc7601 (grade.py, math-verify) over notebook382271c404 traces; 2026-12-19 ~22:50 UTC
+# n=2 samples/question, max 4096 tokens; probes: greedy forced answer after k thinking tokens of sample 0 (else sample-0 final)
+# S model,bench,n,acc(mean of 2 samples),s0,tokens,truncated share,probe accuracy by k
+S qwen3_1p7b,aime24,n=30,acc=0.017,s0=0.033,tok=4096,trunc=1.000,p[256:0.000 512:0.067 768:0.067 1024:0.033 1536:0.033 2048:0.100 3072:0.200]
+S qwen3_1p7b,aime25,n=30,acc=0.100,s0=0.067,tok=4079,trunc=0.983,p[256:0.000 512:0.000 768:0.000 1024:0.033 1536:0.033 2048:0.067 3072:0.167]
+S qwen3_1p7b,amc23,n=28,acc=0.393,s0=0.393,tok=3759,trunc=0.750,p[256:0.071 512:0.143 768:0.286 1024:0.393 1536:0.536 2048:0.571 3072:0.536]
+S qwen3_1p7b,gsm8k,n=500,acc=0.849,s0=0.842,tok=2005,trunc=0.131,p[256:0.334 512:0.700 768:0.828 1024:0.850 1536:0.876 2048:0.896 3072:0.892]
+S qwen3_1p7b,math500,n=500,acc=0.623,s0=0.614,tok=3185,trunc=0.448,p[256:0.214 512:0.410 768:0.524 1024:0.618 1536:0.704 2048:0.752 3072:0.808]
+S r1d_1p5b,aime24,n=30,acc=0.117,s0=0.167,tok=4043,trunc=0.917,p[256:0.000 512:0.000 768:0.033 1024:0.033 1536:0.067 2048:0.100 3072:0.200]
+S r1d_1p5b,aime25,n=30,acc=0.117,s0=0.133,tok=4013,trunc=0.917,p[256:0.000 512:0.000 768:0.000 1024:0.033 1536:0.067 2048:0.067 3072:0.167]
+S r1d_1p5b,amc23,n=40,acc=0.438,s0=0.400,tok=3291,trunc=0.562,p[256:0.100 512:0.200 768:0.325 1024:0.375 1536:0.500 2048:0.550 3072:0.600]
+S r1d_1p5b,gsm8k,n=500,acc=0.818,s0=0.820,tok=1809,trunc=0.111,p[256:0.312 512:0.650 768:0.808 1024:0.824 1536:0.852 2048:0.852 3072:0.862]
+S r1d_1p5b,math500,n=500,acc=0.668,s0=0.670,tok=2780,trunc=0.334,p[256:0.246 512:0.426 768:0.550 1024:0.620 1536:0.718 2048:0.756 3072:0.792]
+S r1d_1p5b,olympiad,n=674,acc=0.283,s0=0.288,tok=3612,trunc=0.690,p[256:0.080 512:0.123 768:0.190 1024:0.249 1536:0.331 2048:0.378 3072:0.424]
+# Note: Qwen3 reached aime24/25, amc23 (28 of 40), gsm8k, math500 = 1,088 questions; no olympiad. R1-distill: all 1,774.
+# Observation: forced answer at 3072 beats the sample's own final answer wherever truncation at 4096 is common (math500 Qwen3 0.808 vs 0.614), because truncated samples never box an answer.

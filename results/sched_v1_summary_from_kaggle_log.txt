@@ -1,0 +1,15 @@
+# Kaggle notebook1487c6cdf0 (sched.py v1) over notebook382271c404 traces; 2026-12-19 ~23:20 UTC. 2,862 model-question pairs.
+# BASE = answer at max budget (sample-0 final, or forced answer at 3072 when sample 0 was truncated at 4096): acc, mean tokens, truncated share
+BASE qwen3_1p7b: aime24 0.200/4096/1.000; aime25 0.167/4063/0.967; amc23(28) 0.536/3761/0.750; gsm8k 0.892/2024/0.138; math500 0.810/3174/0.440
+BASE r1d_1p5b: aime24 0.200/3990/0.833; aime25 0.167/3978/0.900; amc23 0.600/3371/0.600; gsm8k 0.862/1787/0.110; math500 0.794/2772/0.328; olympiad 0.424/3624/0.691
+# LTT stop rule calibrated on half of gsm8k+math500 (50 splits, delta=0.1); D = disagreement with max-budget answer, V = share of splits with D > eps, T tokens, A accuracy
+Q eps=0.05: id D 0.031 V 0.08 T 2083 A 0.842 | aime24 D 0.129 V 1.00 T 3000 A 0.138 | aime25 D 0.095 V 1.00 T 3292 A 0.133 | amc23 D 0.067 V 0.86 T 2623 A 0.536
+Q eps=0.10: id D 0.069 V 0.12 T 1779 A 0.823 | aime24 D 0.221 V 1.00 | aime25 D 0.122 V 0.18 | amc23 D 0.081 V 0.24
+R eps=0.05: id D 0.028 V 0.04 T 1869 A 0.818 | aime24 D 0.285 V 1.00 | aime25 D 0.098 V 1.00 | amc23 D 0.113 V 0.86 | olympiad D 0.098 V 1.00 T 2872 A 0.412
+R eps=0.10: id D 0.076 V 0.04 T 1518 A 0.799 | aime24 D 0.421 V 1.00 | aime25 D 0.283 V 1.00 | amc23 D 0.273 V 1.00
+# policies (acc, tokens[, disagreement])
+Q math500: stable_r1 0.552/800/0.380; stable_r2 0.698/1507/0.200; oracle 0.826/1437; full 0.810/3174; caps 1024 0.618/1024, 1536 0.704/1513, 2048 0.752/1954
+Q gsm8k: stable_r1 0.824/743/0.140; stable_r2 0.880/1158/0.072; oracle 0.920/773; full 0.892/2024
+R math500: stable_r1 0.588/844/0.358; stable_r2 0.722/1534/0.160; oracle 0.826/1359; full 0.794/2772
+R gsm8k: stable_r1 0.792/733/0.122; stable_r2 0.842/1112/0.052; oracle 0.882/796
+# BUG: shared-budget scheduler v1 froze questions after one stable step and never spent leftover budget (saturates ~786 tokens); fixed in v2.

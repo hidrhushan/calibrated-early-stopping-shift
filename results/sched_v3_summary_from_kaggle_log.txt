@@ -1,0 +1,17 @@
+# Kaggle notebook23b0d0c52e (sched.py v3) over notebook382271c404 traces; 2026-12-19 ~23:15 UTC
+# MOND = LTT calibrated separately in 6 runtime bins (early answer agreement 256->512 or thinking ended x prompt-length tercile); bins with <30 calibration questions run to the end
+MOND Q eps=0.05: id D 0.013 V 0.00 T 2143 A 0.843 | aime24 D 0.003 V 0.00 T 3442 A 0.198 | aime25 D 0.002 V 0.00 T 3469 A 0.167 | amc23 D 0.034 V 0.00 T 2852 A 0.536
+MOND Q eps=0.10: id D 0.043 V 0.00 T 1802 A 0.826 | aime24 D 0.044 V 0.00 T 3169 A 0.173 | aime25 D 0.030 V 0.00 T 3346 A 0.167 | amc23 D 0.051 V 0.00 T 2582 A 0.536
+MOND R eps=0.05: id D 0.012 V 0.00 T 1958 A 0.820 | aime24 D 0.071 V 0.94 T 3521 A 0.199 | aime25 D 0.002 V 0.00 T 3604 A 0.165 | amc23 D 0.037 V 0.08 T 2776 A 0.590 | olympiad D 0.040 V 0.24 T 3053 A 0.411
+MOND R eps=0.10: id D 0.049 V 0.00 T 1654 A 0.804 | aime24 D 0.221 V 0.98 T 3036 A 0.159 | aime25 D 0.052 V 0.04 T 3465 A 0.138 | amc23 D 0.143 V 0.78 T 2350 A 0.533 | olympiad D 0.130 V 0.92 T 2676 A 0.386
+BINS Q easy [166,181,190,175,145,143] aime24 [0,1,9,0,7,13] aime25 [1,1,14,1,2,11] amc23 [4,0,7,3,3,11]
+BINS R easy [174,205,207,167,121,126] aime24 [0,5,11,0,3,11] aime25 [0,3,14,2,0,11] amc23 [2,4,12,7,2,13] olympiad [68,86,181,58,72,209]
+# COND: pooled LTT rule (calibrated on all easy), disagreement per bin: model eps bin easy_n easy_dis hard_n hard_dis
+Q 0.05: b0 166 0.006/5 0.200; b1 181 0.022/2 0.000; b2 190 0.032/30 0.067; b3 175 0.006/4 0.000; b4 145 0.021/12 0.000; b5 143 0.098/35 0.171
+Q 0.10: b0 0.006/0.200; b1 0.039/0.000; b2 0.089/0.100; b3 0.017/0.000; b4 0.062/0.000; b5 0.196/0.200
+R 0.05: b0 174 0.006/70 0.029; b1 205 0.005/98 0.092; b2 207 0.043/218 0.092; b3 167 0.018/67 0.179; b4 121 0.017/77 0.143; b5 126 0.095/244 0.127
+R 0.10: b0 0.029/0.129; b1 0.049/0.204; b2 0.121/0.257; b3 0.054/0.313; b4 0.058/0.286; b5 0.230/0.332
+# shared-budget scheduler (fixed v2) vs fixed per-question cap at matched mean spend: acc, tokens
+Q math500: s1024 0.618/1024 vs f 0.618/1024; s1536 0.704/1536 vs 0.704/1513; s2048 0.774/2048 vs 0.752/1954
+Q gsm8k: s768 0.830 vs 0.828; s1024 0.852/1024 vs 0.850/994; s1536 0.896/1536 vs 0.876/1343; s2048 0.892 = 0.892
+Q aime24/25: identical to fixed caps at every budget
